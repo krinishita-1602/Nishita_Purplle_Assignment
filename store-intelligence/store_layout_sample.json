@@ -1,0 +1,98 @@
+[
+  {
+    "store_id": "STORE_BLR_002",
+    "name": "Apex Retail Bangalore 2",
+    "open_hours": { "open": "10:00", "close": "21:00" },
+    "timezone": "Asia/Kolkata",
+    "zones": [
+      {
+        "zone_id": "ENTRY_ZONE",
+        "name": "Entry / Exit",
+        "cameras": [
+          {
+            "camera_id": "CAM_ENTRY_01",
+            "rect": [0, 0, 1920, 1080],
+            "entry_line_y": 540,
+            "entry_direction": "south"
+          }
+        ]
+      },
+      {
+        "zone_id": "SKINCARE",
+        "name": "Skincare Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [80, 40, 860, 540] }
+        ]
+      },
+      {
+        "zone_id": "HAIRCARE",
+        "name": "Haircare Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [900, 40, 1650, 540] }
+        ]
+      },
+      {
+        "zone_id": "FRAGRANCE",
+        "name": "Fragrance Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [80, 560, 860, 1040] }
+        ]
+      },
+      {
+        "zone_id": "MAKEUP",
+        "name": "Makeup Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [900, 560, 1650, 1040] }
+        ]
+      },
+      {
+        "zone_id": "BILLING",
+        "name": "Billing Counter",
+        "cameras": [
+          { "camera_id": "CAM_BILLING_01", "rect": [240, 180, 1680, 900] }
+        ]
+      }
+    ]
+  },
+  {
+    "store_id": "STORE_BLR_005",
+    "name": "Apex Retail Bangalore 5",
+    "open_hours": { "open": "10:00", "close": "21:00" },
+    "timezone": "Asia/Kolkata",
+    "zones": [
+      {
+        "zone_id": "ENTRY_ZONE",
+        "name": "Entry / Exit",
+        "cameras": [
+          {
+            "camera_id": "CAM_ENTRY_01",
+            "rect": [0, 0, 1920, 1080],
+            "entry_line_y": 540,
+            "entry_direction": "south"
+          }
+        ]
+      },
+      {
+        "zone_id": "SKINCARE",
+        "name": "Skincare Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [80, 40, 960, 540] }
+        ]
+      },
+      {
+        "zone_id": "WELLNESS",
+        "name": "Wellness Section",
+        "cameras": [
+          { "camera_id": "CAM_FLOOR_01", "rect": [1000, 40, 1840, 540] }
+        ]
+      },
+      {
+        "zone_id": "BILLING",
+        "name": "Billing Counter",
+        "cameras": [
+          { "camera_id": "CAM_BILLING_01", "rect": [240, 180, 1680, 900] }
+        ]
+      }
+    ]
+  }
+]

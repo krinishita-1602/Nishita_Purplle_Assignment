@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+
+  # ── Intelligence API ──────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: store-intelligence-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data          # SQLite DB + events.jsonl live here
+    environment:
+      - DATABASE_URL=sqlite:////data/store_intelligence.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── Detection Pipeline (optional — run manually or uncomment) ─────
+  # Uncomment to run the pipeline automatically on docker compose up.
+  # Ensure your .mp4 files are placed in ./videos/ first.
+  #
+  # pipeline:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.pipeline
+  #   container_name: store-intelligence-pipeline
+  #   volumes:
+  #     - ./videos:/pipeline/videos:ro
+  #     - ./data:/pipeline/data
+  #     - ./store_layout_sample.json:/pipeline/store_layout_sample.json:ro
+  #   environment:
+  #     - API_URL=http://api:8000
+  #   command: ["bash", "pipeline/run.sh", "--api-url", "http://api:8000"]
+  #   depends_on:
+  #     api:
+  #       condition: service_healthy
+
+  # ── Terminal Dashboard (optional) ────────────────────────────────
+  # dashboard:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.api
+  #   container_name: store-intelligence-dashboard
+  #   command: ["python", "dashboard/dashboard.py",
+  #             "--api-url", "http://api:8000",
+  #             "--store-id", "STORE_BLR_002"]
+  #   depends_on:
+  #     - api
+  #   network_mode: host

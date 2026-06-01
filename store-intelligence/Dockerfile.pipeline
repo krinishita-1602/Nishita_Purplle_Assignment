@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /pipeline
+
+# OpenCV system deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libsm6 libxext6 libxrender-dev libgl1 ffmpeg \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.pipeline.txt .
+RUN pip install --no-cache-dir -r requirements.pipeline.txt
+
+# Pre-download YOLOv8m weights so first run is offline-capable
+RUN python -c "from ultralytics import YOLO; YOLO('yolov8m.pt')"
+
+COPY pipeline/ ./pipeline/
+COPY store_layout_sample.json .
+
+# Default: process all videos and POST to API
+ENTRYPOINT ["bash", "pipeline/run.sh"]
