@@ -17,7 +17,7 @@
 
 import uuid
 import pytest
-from conftest import make_event, ingest
+from tests.conftest import make_event, ingest
 
 STORE = "STORE_METRICS_TEST"
 T0    = "2026-03-03T14:00:00Z"
