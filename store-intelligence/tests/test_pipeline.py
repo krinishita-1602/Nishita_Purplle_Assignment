@@ -18,7 +18,7 @@
 
 import uuid
 import pytest
-from conftest import make_event, ingest
+from tests.conftest import make_event, ingest
 
 
 # ── Schema compliance ─────────────────────────────────────────────────
