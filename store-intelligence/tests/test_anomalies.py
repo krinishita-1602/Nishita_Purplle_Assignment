@@ -19,7 +19,7 @@
 import uuid
 from datetime import datetime, timezone, timedelta
 import pytest
-from conftest import make_event, ingest
+from tests.conftest import make_event, ingest
 
 
 def _now_minus(minutes: int) -> str:
